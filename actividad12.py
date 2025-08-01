@@ -13,16 +13,25 @@ while True:
         print("Ingrese un dígito válido")
     except Exception as e:
         print("Ha ocurrido un error.")
-    else:
+    finally:
         print("Estudiante ingresado!")
-        cantidad_notes = int("Ingrese cantidad de notas: ")
+        cantidad_notes = int(input("Ingrese cantidad de notas: "))
         try:
             for y in range(cantidad_notes):
                 print(f"Nota #{y + 1}")
                 note = int(input("Ingrese nota: "))
                 promedio = note/cantidad_notes
-
         except ValueError:
             print("Ingrese un numero válido. ")
         except TypeError:
-            print("")
+            print("Ingrese un tipo de valor válido")
+        except Exception as e:
+            print("Ha ocurrido un error inesperado.")
+        finally:
+            print("La(s) nota(s) han sido agregadas!")
+    print("-" *8 + "Lista de estudiantes y sus promedios: " + "-"*8)
+    for name, lista in students.items():
+        print(f"Nombre: {name}")
+        print(f"Notas: {notes}")
+        print(f"Promedio de notas: {note}")
+
